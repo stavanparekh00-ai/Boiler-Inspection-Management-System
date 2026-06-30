@@ -252,5 +252,139 @@ export function createDemoBoilers(): Boiler[] {
         },
       ],
     },
+
+    // AMBER — inspection nearly complete (4 of 5 workflow steps done)
+    {
+      id: "blr_harbor_unit_6",
+      name: "Harbor Unit 6",
+      type: "Fire-tube",
+      capacity: "3,600 kg/h",
+      pressureRating: "14 bar",
+      manufacturer: "Lochinvar",
+      installDate: "2018-03-15",
+      location: "Harbor Facility — Unit 6",
+      inspectionIntervalDays: 365,
+      activeInspection: {
+        id: "insp_harbor_active",
+        date: dateOnly(7),
+        startedAt: iso(7, 8),
+        completedAt: null,
+        notes: "Annual inspection passed. Awaiting final certificate installation.",
+        result: "pass",
+        steps: partialSteps(4, 7, {
+          inspection: "Tubes, refractory and safety devices inspected — satisfactory.",
+          invoice: "Invoice #INV-5102 from Allied Inspections received.",
+          po: "PO #PO-2026-138 issued to certification body.",
+          certificate_received:
+            "Certificate #HU6-2026-02 received; physical install pending.",
+        }),
+        repairs: [],
+        status: "in-progress",
+      },
+      history: [
+        {
+          id: "insp_harbor_prev",
+          date: dateOnly(372),
+          startedAt: iso(372, 8),
+          completedAt: iso(368, 15),
+          notes: "Previous annual inspection.",
+          result: "pass",
+          steps: completedSteps(372),
+          repairs: [],
+          status: "completed",
+        },
+      ],
+    },
+
+    // RED — recently failed, repair work just started
+    {
+      id: "blr_east_wing_4",
+      name: "East Wing 4",
+      type: "Condensing",
+      capacity: "900 kW",
+      pressureRating: "8 bar",
+      manufacturer: "Bosch",
+      installDate: "2020-11-08",
+      location: "East Wing — Plant Room 4",
+      inspectionIntervalDays: 180,
+      activeInspection: {
+        id: "insp_eastwing_failed",
+        date: dateOnly(2),
+        startedAt: iso(2, 10),
+        completedAt: null,
+        notes:
+          "Failed: combustion chamber gasket deteriorated; low-water cutoff not tripping at test.",
+        result: "fail",
+        steps: [],
+        repairs: [
+          {
+            id: "rep_east_1",
+            loggedAt: iso(1, 9),
+            description:
+              "Ordered replacement LWCO probe and chamber gasket kit.",
+          },
+        ],
+        status: "in-progress",
+      },
+      history: [
+        {
+          id: "insp_east_prev",
+          date: dateOnly(185),
+          startedAt: iso(185, 9),
+          completedAt: iso(184, 14),
+          notes: "Six-month inspection — no issues.",
+          result: "pass",
+          steps: completedSteps(185),
+          repairs: [],
+          status: "completed",
+        },
+      ],
+    },
+
+    // GREEN — recently completed with full certification workflow
+    {
+      id: "blr_main_campus_b2",
+      name: "Main Campus B2",
+      type: "Water-tube",
+      capacity: "6,200 kg/h",
+      pressureRating: "16 bar",
+      manufacturer: "Miura",
+      installDate: "2017-06-22",
+      location: "Main Campus — Building B, Level 2",
+      inspectionIntervalDays: 365,
+      activeInspection: null,
+      history: [
+        {
+          id: "insp_maincampus_current",
+          date: dateOnly(18),
+          startedAt: iso(18, 7),
+          completedAt: iso(14, 16),
+          notes:
+            "Annual inspection complete. Minor scale buildup noted on sight glass only.",
+          result: "pass",
+          steps: completedSteps(18, {
+            inspection: "Pressure test and safety valve bench test passed.",
+            invoice: "Invoice #INV-4988 approved by facilities.",
+            po: "PO #PO-2026-121 processed.",
+            certificate_received: "Certificate #MCB2-2026-01 on file.",
+            certificate_installed:
+              "Certificate mounted adjacent to boiler control panel.",
+          }),
+          repairs: [],
+          status: "completed",
+        },
+        {
+          id: "insp_maincampus_prev",
+          date: dateOnly(383),
+          startedAt: iso(383, 8),
+          completedAt: iso(379, 14),
+          notes: "Prior annual inspection.",
+          result: "pass",
+          steps: completedSteps(383),
+          repairs: [],
+          status: "completed",
+        },
+      ],
+    },
   ];
 }
