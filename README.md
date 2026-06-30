@@ -1,6 +1,6 @@
 # Boiler Inspection Management System
 
-A web application for maintenance teams to track industrial boilers and their recurring safety inspections — from scheduling through repairs to final certification. Built to support both individual use and shared, real-time team collaboration.
+A web application for maintenance teams to track industrial boilers and their recurring safety inspections — from scheduling through repairs to final certification.
 
 ## Overview
 
@@ -26,15 +26,13 @@ The system gives maintenance teams a single source of truth for the status of ev
 
 - **Data Export** — Per-boiler and fleet-wide CSV reports for offline reporting and recordkeeping.
 
-- **Real-Time Multi-User Sync** — Built on Supabase, allowing multiple team members to view and update the same live data simultaneously, with authentication to control access.
-
 ## Tech Stack
 
 | Layer | Technology |
 |---|---|
 | Frontend | React 18, TypeScript, Vite |
 | Styling | Tailwind CSS |
-| Backend | Supabase (Auth + real-time database) |
+| Data | Demo seed data with browser localStorage persistence |
 
 ## Live Demo
 
