@@ -15,10 +15,10 @@ import type {
   InspectionResult,
 } from "./types";
 import { WORKFLOW_STEPS } from "./types";
-import { createDemoBoilers } from "./lib/demo";
 import {
   loadActivity,
   loadBoilers,
+  resetToDemoStorage,
   saveActivity,
   saveBoilers,
 } from "./lib/storage";
@@ -671,8 +671,10 @@ export function FleetProvider({ children }: { children: ReactNode }) {
   );
 
   const resetToDemo = useCallback(() => {
-    setBoilers(createDemoBoilers());
+    const demo = resetToDemoStorage();
+    setBoilers(demo);
     setActivity([]);
+    saveActivity([]);
   }, []);
 
   const value = useMemo<FleetContextValue>(

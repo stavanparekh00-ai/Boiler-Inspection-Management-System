@@ -1,6 +1,9 @@
 import type { Boiler, Inspection } from "../types";
 import { WORKFLOW_STEPS } from "../types";
 
+/** Bump when the seeded demo fleet changes so visitors get the latest data. */
+export const DEMO_DATA_VERSION = 2;
+
 const DAY = 1000 * 60 * 60 * 24;
 
 function iso(daysAgo: number, hour = 9): string {
