@@ -36,4 +36,4 @@ The system gives maintenance teams a single source of truth for the status of ev
 
 ## Live Demo
 
-[Add your demo link here]
+[Live Dashboard](https://boiler-inspection-management-system.vercel.app/)
